@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Arrière-plan animé */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .success-container {
+      background: rgba(255, 255, 255, 0.95); /* léger fond blanc translucide */
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 900px;
+      width: 90%;
+      z-index: 1;
+      position: relative;
+    }
+
+    h1 {
+      color: #2979ff;
+      margin-bottom: 30px;
+    }
+
+    .logout-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    #logoutBtn {
+      padding: 10px 20px;
+      background-color: #e53935;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #logoutBtn:hover {
+      background-color: #c62828;
+    }
+
+    /* Avantages/Inconvénients layout en colonnes */
+    .columns {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+
+    .column {
+      flex: 1;
+      min-width: 300px;
+      background-color: rgba(244, 247, 250, 0.9);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .column h2 {
+      color: #2235e5;
+      margin-bottom: 15px;
+    }
+
+    .column ul {
+      padding-left: 20px;
+    }
+
+    .column li {
+      margin: 8px 0;
+    }
+
+    /* Hover effect for columns */
+    .column:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="success-container">
+    <h1 id="welcomeMessage">Bienvenue !</h1>
+    <h2>voici les aventages et les inconvénients de jouer free fire</h2>
+    <!-- Avantages et Inconvénients en colonnes -->
+    <div class="columns">
+      <div class="column advantages">
+        <h2>Avantages</h2>
+        <ul>
+          <li>Développement de la coordination œil-main</li>
+          <li>Réflexes et prise de décision</li>
+          <li>Travail en équipe et coopération</li>
+          <li>Socialisation avec d’autres enfants</li>
+          <li>Apprentissage de la gestion du stress</li>
+        </ul>
+      </div>
+
+      <div class="column disadvantages">
+        <h2>Inconvénients</h2>
+        <ul>
+          <li>Contenu violent (combat et éliminations)</li>
+          <li>Risque de dépendance au jeu</li>
+          <li>Interactions en ligne non sécurisées</li>
+          <li>Achat intégré et tentation de dépenser de l’argent réel</li>
+          <li>Impact sur la santé (fatigue visuelle, sédentarité)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bouton Logout -->
+    <div class="logout-section">
+      <button id="logoutBtn">Se déconnecter</button>
+    </div>
+  </div>
+
+  <script>
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+      window.location.href = "index.html"; // redirection si pas connecté
+    } else {
+      document.getElementById("welcomeMessage").textContent =
+        "Bienvenue, " + username.toUpperCase() + " !";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("username");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

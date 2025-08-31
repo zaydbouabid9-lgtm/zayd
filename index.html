@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    .login-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      z-index: 1;
+      position: relative;
+    }
+
+    input {
+      display: block;
+      width: 200px;
+      padding: 10px;
+      margin: 10px auto;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    input:focus {
+      border-color: #2979ff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(41, 121, 255, 0.5);
+    }
+
+    /* Glowing login button */
+    .glow-button {
+      background: #2979ff;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      z-index: 0;
+      transition: 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .glow-button::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      background: linear-gradient(45deg, #ff4848, #00ffea, #ff00ff, #00ff00);
+      z-index: -1;
+      filter: blur(10px);
+      opacity: 0;
+      transition: 0.3s ease;
+      border-radius: 8px;
+    }
+
+    .glow-button:hover::before {
+      opacity: 1;
+    }
+
+    .glow-button:hover {
+      background: #1565c0;
+    }
+
+    #error {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    /* Loader overlay */
+    .loader-overlay {
+      display: none; /* hidden by default */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .loader {
+      border: 8px solid #f3f3f3;
+      border-top: 8px solid #2979ff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+
+    .loader-text {
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button class="glow-button" onclick="login()">Login</button>
+    <p id="error"></p>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader-overlay" id="loader">
+    <div class="loader"></div>
+    <div class="loader-text">Please Wait...</div>
+  </div>
+
+  <script>
+    const users = [
+      { username: "zayd", password: "zaydzayd" },
+      { username: "hamid bouabid", password: "hamidhamid" },
+      { username: "jad bekali", password: "jadjad" },
+      { username: "taha bouabid", password: "tahataha" }
+    ];
+
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("error");
+
+      if (!user || !pass) {
+        errorMsg.textContent = "Veuillez remplir les deux champs.";
+        return;
+      }
+
+      const foundUser = users.find(u => u.username === user && u.password === pass);
+
+      if (foundUser) {
+        // show loader
+        document.getElementById("loader").style.display = "flex";
+
+        // simulate loading delay
+        setTimeout(() => {
+          localStorage.setItem("username", foundUser.username);
+          window.location.href = "success.html";
+        }, 1500); // 1.5 seconds
+      } else {
+        errorMsg.textContent = "Nom d'utilisateur ou mot de passe incorrect.";
+      }
+    }
+  </script>
+</body>
+</html>

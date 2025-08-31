@@ -1,0 +1,123 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  /* Login Box */
+  .login-container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+  
+  input {
+    display: block;
+    width: 200px;
+    padding: 10px;
+    margin: 10px auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  input:focus {
+    border-color: #2979ff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(41, 121, 255, 0.5);
+  }
+  
+  button {
+    padding: 10px 20px;
+    background-color: #2979ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #1565c0;
+  }
+  
+  #error {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  
+  /* Success Page */
+  .success-container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+  
+  .success-container h1 {
+    color: #2979ff;
+    margin-bottom: 20px;
+    font-size: 28px;
+  }
+  
+  .success-container img {
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  }
+  #logoutBtn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #e53935;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  #logoutBtn:hover {
+    background-color: #c62828;
+  }
+  .glow-button {
+    background: #2979ff;          /* Base blue color */
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    transition: 0.3s ease;
+  }
+  
+  .glow-button::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(45deg, #ff4848, #00ffea, #ff00ff, #00ff00);
+    z-index: -1;
+    filter: blur(10px);
+    opacity: 0;
+    transition: 0.3s ease;
+    border-radius: 8px;
+  }
+  
+  .glow-button:hover::before {
+    opacity: 1;
+  }
+  
+  .glow-button:hover {
+    background: #1565c0; /* Darker blue on hover */
+  }
+  
